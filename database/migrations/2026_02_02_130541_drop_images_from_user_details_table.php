@@ -11,9 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('announcements', function (Blueprint $table) {
-            $table->string('payed_at')->nullable();
-            $table->string("transaction_id")->nullable();
+         Schema::table('user_details', function (Blueprint $table) {
+            // Drop all image/file related columns
+            $table->dropColumn([
+               // 'logo',
+             //   'license_image',
+                'license_pdf',
+                'signature',
+            ]);
         });
     }
 
@@ -22,7 +27,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('announcements', function (Blueprint $table) {
+        Schema::table('user_details', function (Blueprint $table) {
             //
         });
     }

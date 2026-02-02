@@ -51,14 +51,18 @@ Route::prefix("auth")->group(function () {
         Route::get('individual/profile', [AuthController::class, 'profileIndividual']); #
         Route::get('store/profile', [AuthController::class, 'profileStore']); #
 
+        Route::post('complete-data', [AuthController::class, 'completeData']); #
+
+
     });
     Route::post('forget-password', [AuthController::class, 'forgetPassword']);
     Route::post('send-otp', [AuthController::class, 'sendOTP']);
 
   
     Route::post('register', [AuthController::class, 'Register']); #
-    Route::post('login', [AuthController::class, 'providerLogin']); #
-
+    Route::post('login', [AuthController::class, 'Login']); #
+//login-mobile
+    Route::post('login-mobile', [AuthController::class, 'LoginBYMobile']); #
 
    
     
@@ -68,3 +72,4 @@ Route::prefix("auth")->group(function () {
 Route::get("sections" , [SectionController::class , "getSections"]);
 Route::get("sub-sections/{section}" , [SectionController::class , "getSubSections"]);
 
+Route::get("get-invitation-link" , [GeneralController::class , "inviteLink"]);

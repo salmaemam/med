@@ -27,6 +27,7 @@ use App\Http\Requests\Api\Auth\ProviderRegisterRequest;
 use App\Http\Resources\Api\V1\Client\UserClientResource;
 use App\Http\Requests\Api\V1\Client\StoreClientEditProfile;
 use App\Http\Requests\Api\Auth\ValidateMobileorEmailRequest;
+use App\Http\Requests\Api\V1\Client\CompleteDataRequest;
 
 /**
  * @group App Client
@@ -58,29 +59,26 @@ class AuthController extends Controller
      * @header Api-Version v1
      * @header Accept-Language ar
      */
-    public function clientLogin(LoginClientRequest $request): JsonResponse
+    public function Login(LoginClientRequest $request): JsonResponse
     {
         $user = $this->authClientService->login($request);
-
-      
-        if( $user->type != UserTypeEnum::INDIVIDUAL)
-        {
-            return $this->errorUnauthorized(__( 'This account is for stores, please login as an store.'));
-
-        }
-
-
-         if(!$user->is_active)
-        {
-            return $this->errorUnauthorized(__( 'this user is inactivated by admin !'));
-
-        }
 
         return $this->respondWithModelData(
             new UserClientResource(
                 $user
             )
         );
+    }
+
+    public function LoginBYMobile(LoginClientRequest $request): JsonResponse
+    {  $user = $this->authClientService->login($request);
+
+        return $this->respondWithModelData(
+            new UserClientResource(
+                $user
+            )
+        );
+
     }
 
    
@@ -95,6 +93,17 @@ class AuthController extends Controller
 
     }
     
+    public function completeData(CompleteDataRequest $request)
+    {
+        $user = auth()->user();
+
+        $client = $this->authClientService->completeData($request->except("_method" , "signature" , "license_image") , $user);
+        return $this->respondWithModelData(
+            new UserClientResource(
+                $client
+            ) , null , [] , __("Account Updated Successfully")
+        );
+    }
     public function individualUpdateProfile(EditProfile $request): JsonResponse
     {
         $client = $this->authClientService->updateProfile($request);
@@ -132,10 +141,10 @@ class AuthController extends Controller
     {
         $client = $this->authClientService->register($request);
 
+       
         if ($request->has("image")) {
             uploadImage('client-image', $request->file('image'), $client);
         }
- 
         return $this->respondWithModelData(
             new UserClientResource(
                 $client

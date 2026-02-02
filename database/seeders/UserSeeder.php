@@ -59,7 +59,7 @@ class UserSeeder extends Seeder
                 'mobile' => 123456789,
                 'password' => 123123123,
                 'is_active' => true,
-                'type' => UserTypeEnum::INDIVIDUAL
+                'type' => UserTypeEnum::DOCTOR
             ]
         );
         $this->command->info('Client :');

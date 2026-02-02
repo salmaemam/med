@@ -83,6 +83,12 @@ class RegisterClientRequest extends FormRequest
                 'min:8',
                // 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/',
             ],
+
+            "section_id" =>"required",
+            "sub_section_id" => "required",
+       
+            "invitation_id" => "nullable",
+    
         ];
     }
 

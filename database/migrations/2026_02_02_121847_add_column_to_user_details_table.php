@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('announcements', function (Blueprint $table) {
-            $table->dropColumn('start_at');
-              $table->dropColumn('end_at');
+        Schema::table('user_details', function (Blueprint $table) {
+            //
         });
     }
 
@@ -22,7 +21,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('announcements', function (Blueprint $table) {
+        Schema::table('user_details', function (Blueprint $table) {
             //
         });
     }

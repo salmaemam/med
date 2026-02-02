@@ -4,6 +4,7 @@ namespace App\Services\Auth;
 
 use Throwable;
 use App\Models\User;
+use App\Models\UserDetails;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
@@ -46,5 +47,9 @@ class AuthClientService extends AuthAbstract
         return $user;
     }
 
+    public function completeData($data , $user)
+    {
+        return  $user->UserDetails()->create($data);
+    }
    
 }

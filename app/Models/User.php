@@ -5,16 +5,21 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Enum\UserTypeEnum;
+use App\Models\SubSection;
 use App\Traits\ModelTrait;
 use App\Traits\Walletable;
+use App\Models\DeviceToken;
+use App\Models\Transaction;
 use App\Models\UserDetails;
 use App\Enum\SubscriptionEnum;
 use App\Models\UserSubscription;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\MediaLibrary\HasMedia;
+use App\Models\AuthenticatableOtp;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Notifications\Notifiable;
+use Symfony\Component\Stopwatch\Section;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -22,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -64,13 +70,9 @@ class User extends Authenticatable implements HasMedia
         'email',
         'type',
         'is_active',
-        "brand_name",
-   
-      
         "type",
         "status",
-     
-        "national_id"
+       
     ];
     /**
      * The attributes that should be cast.
@@ -204,7 +206,7 @@ class User extends Authenticatable implements HasMedia
             ->when(request()->filled('end_date'), fn($q) => $q->whereDate('created_at', '<=', request('end_date')));
     }
 
-     public function details()
+      public function details()
     {
         return $this->hasOne(UserDetails::class);
     }
@@ -213,5 +215,15 @@ class User extends Authenticatable implements HasMedia
     public function getHasDetailsAttribute(): bool
     {
         return $this->details()->exists();
-    }
+    } 
+
+   public function section(): BelongsTo
+{
+    return $this->belongsTo(Section::class);
+}
+
+public function subSection(): BelongsTo
+{
+    return $this->belongsTo(SubSection::class); 
+}
 }

@@ -80,4 +80,13 @@ class GeneralController extends Controller
             'data' => new ContactUsResource($contactUs),
         ]);
     }
+
+
+    public function inviteLink()
+    {
+        $auth = auth()->user();
+        $data["link"] = "example-link";
+        return $this->setStatusCode(200)->respondWithArray($data);
+
+    }
 }

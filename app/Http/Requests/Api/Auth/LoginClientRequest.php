@@ -35,13 +35,17 @@ class LoginClientRequest extends FormRequest
      */
     public function rules()
     {
-        return [
-            'mobile' => [
+        $data["password"] = ['required', 'string', Password::default()];
+        if ($this->is('*login-mobile')) {
+                $data["mobile"] = [
                 'required',
-                Rule::exists('users', 'mobile')->whereIn('type', [UserTypeEnum::INDIVIDUAL, UserTypeEnum::STORE])
-            ],
-            'password' => ['required', 'string', Password::default()],
-        ];
+                Rule::exists('users', 'mobile')
+            ];
+        }else{
+             $data["email"] ="required|exists:users,email";
+        }
+        return $data;
+
     }
 
     public function attributes(): array
@@ -69,8 +73,10 @@ class LoginClientRequest extends FormRequest
      */
     public function authenticate()
     {
+
         $this->ensureIsNotRateLimited();
-        $data = $this->only('mobile', 'password');
+         if ($this->is('*login-mobile')) {
+  $data = $this->only('mobile', 'password');
         if (!Auth::attempt($data, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
@@ -78,6 +84,17 @@ class LoginClientRequest extends FormRequest
                 'mobile' => __("Wrong Credentials"),
             ]);
         }
+         }else{
+              $data = $this->only('email', 'password');
+        if (!Auth::attempt($data, $this->boolean('remember'))) {
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'email' => __("Wrong Credentials"),
+            ]);
+        }
+         }
+      
 
         RateLimiter::clear($this->throttleKey());
     }

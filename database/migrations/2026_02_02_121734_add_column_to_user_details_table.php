@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('announcements', function (Blueprint $table) {
-            $table->string("payemnt_status")->nullable();
-            $table->string("payemnt_method")->nullable();
+        Schema::table('user_details', function (Blueprint $table) {
+            $table->timestamp("deleted_at")->nullable();
         });
     }
 
@@ -22,7 +21,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('announcements', function (Blueprint $table) {
+        Schema::table('user_details', function (Blueprint $table) {
             //
         });
     }

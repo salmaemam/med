@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('user_subscriptions', function (Blueprint $table) {
-            $table->string("deactivation_reason")->nullable();
+        Schema::table('user_details', function (Blueprint $table) {
+            $table->string("national_id")->nullable();
         });
     }
 
@@ -21,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('user_subscriptions');
+        Schema::table('user_details', function (Blueprint $table) {
+            //
+        });
     }
 };
