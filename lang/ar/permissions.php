@@ -1,0 +1,36 @@
+<?php return array (
+  'responses' => 
+  array (
+    'usersubscriptions' => 'اشتراكات العمستخدمين',
+    'index' => 'الكل',
+    'create' => 'انشاء',
+    'edit' => 'تعديل',
+    'delete' => 'حذف',
+    'show' => 'عرض',
+    'activate' => 'تفعيل',
+    'users' => 'المستخدمين',
+    'roles' => 'الأدوار',
+    'announcements' => 'الاعلانات',
+    'providers' => 'مقدمى الخدمه',
+    'permissions' => 'الصلاحيات',
+    'notifications' => 'الاشعارات',
+    'orders' => 'طلبات',
+    'chats' => 'الشات',
+    'settings' => 'الإعدادات',
+    'sliders' => 'المساحات الاعلانيه',
+    'packages' => 'الباقات',
+    'admins' => 'مديرين النظام',
+    'provider_requests' => 'طلبات الانضمام',
+    'roles-models' => 
+    array (
+      'client' => 'مستخدم',
+      'admin' => 'أدمن',
+      'packages' => 'الباقات',
+    ),
+    'ads' => 'ads',
+    'cities' => 'المدن',
+    'adminNotfications' => 'adminNotfications',
+    'sections' => 'sections',
+    'subSections' => 'subSections',
+  ),
+);
